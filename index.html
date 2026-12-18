@@ -34,7 +34,7 @@
       opacity: 1;
     }
 
-    /* Texte de statut et barre de progression en bas */
+    /* Barre de progression en bas */
     .loading-ui {
       position: fixed;
       bottom: 6%;
@@ -43,15 +43,6 @@
       width: 65%;
       text-align: center;
       z-index: 10;
-    }
-
-    #status-text {
-      color: #ffffff;
-      font-size: 15px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
-      margin-bottom: 10px;
     }
 
     .progress-track {
@@ -80,16 +71,15 @@
 </head>
 <body>
 
-  <!-- Images de fond (noms exacts de vos fichiers) -->
+  <!-- Images de fond -->
   <img id="bg1" class="bg-slide active" src="Kento_Loading.png" alt="Kento 1">
   <img id="bg2" class="bg-slide" src="Kento_Loading2.png" alt="Kento 2">
 
-  <!-- Musique de fond (nom exact de votre fichier MP3) -->
+  <!-- Musique de fond -->
   <audio id="bg-music" src="itachi-uchiha-theme-extended.mp3" autoplay loop></audio>
 
-  <!-- Interface de chargement -->
+  <!-- Interface de chargement (barre uniquement) -->
   <div class="loading-ui">
-    <div id="status-text">Initialisation...</div>
     <div class="progress-track">
       <div id="progress-bar"></div>
     </div>
@@ -122,10 +112,6 @@
     // Fonctions automatiques de Garry's Mod
     let filesTotal = 1;
     let filesNeeded = 1;
-
-    function SetStatusChanged(status) {
-      document.getElementById("status-text").textContent = status;
-    }
 
     function SetFilesTotal(total) {
       filesTotal = total;
