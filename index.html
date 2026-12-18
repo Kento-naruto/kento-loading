@@ -1,0 +1,142 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Kento - Chargement</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #000;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Les deux images en arrière-plan qui alternent en fondu */
+    .bg-slide {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .bg-slide.active {
+      opacity: 1;
+    }
+
+    /* Texte de statut et barre de progression en bas */
+    .loading-ui {
+      position: fixed;
+      bottom: 6%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 65%;
+      text-align: center;
+      z-index: 10;
+    }
+
+    #status-text {
+      color: #ffffff;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(0, 0, 0, 0.65);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+    }
+
+    #progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff2a2a, #ff7b7b);
+      box-shadow: 0 0 12px rgba(255, 50, 50, 0.8);
+      transition: width 0.25s ease, background 1.5s ease, box-shadow 1.5s ease;
+    }
+
+    /* Couleur cyan assortie à la 2e image */
+    #progress-bar.cyan {
+      background: linear-gradient(90deg, #00e5ff, #80f2ff);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.8);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Images de fond -->
+  <img id="bg1" class="bg-slide active" src="bg1.png" alt="Kento 1">
+  <img id="bg2" class="bg-slide" src="bg2.png" alt="Kento 2">
+
+  <!-- Musique de fond -->
+  <audio id="bg-music" src="music.ogg" autoplay loop></audio>
+
+  <!-- Interface de chargement -->
+  <div class="loading-ui">
+    <div id="status-text">Initialisation...</div>
+    <div class="progress-track">
+      <div id="progress-bar"></div>
+    </div>
+  </div>
+
+  <script>
+    // Volume de la musique (0.0 à 1.0)
+    const music = document.getElementById("bg-music");
+    music.volume = 0.25;
+
+    // Alternance automatique des 2 images toutes les 8 secondes
+    const bg1 = document.getElementById("bg1");
+    const bg2 = document.getElementById("bg2");
+    const progressBar = document.getElementById("progress-bar");
+    let showFirst = true;
+
+    setInterval(() => {
+      showFirst = !showFirst;
+      if (showFirst) {
+        bg1.classList.add("active");
+        bg2.classList.remove("active");
+        progressBar.classList.remove("cyan");
+      } else {
+        bg1.classList.remove("active");
+        bg2.classList.add("active");
+        progressBar.classList.add("cyan");
+      }
+    }, 8000);
+
+    // Fonctions automatiques de Garry's Mod
+    let filesTotal = 1;
+    let filesNeeded = 1;
+
+    function SetStatusChanged(status) {
+      document.getElementById("status-text").textContent = status;
+    }
+
+    function SetFilesTotal(total) {
+      filesTotal = total;
+    }
+
+    function SetFilesNeeded(needed) {
+      filesNeeded = needed;
+      const done = filesTotal - filesNeeded;
+      const percent = Math.max(0, Math.min(100, (done / filesTotal) * 100));
+      progressBar.style.width = percent + "%";
+    }
+  </script>
+</body>
+</html>
